@@ -76,3 +76,64 @@ Enable complete household operations by implementing creation, expense tracking,
 - Ensure core functionality works without JavaScript
 
 **Note:** Sprint 2 totals 66 story points, which exceeds typical velocity. The team should prioritize household creation (F-002, F-003) and expense management (F-005, F-006, F-007) as the highest priority items, with other features moved to Sprint 3 if needed.
+
+---
+
+## Sprint 3: Deployment and MVP for the user study (Weeks 5-6)
+
+**Overview:**
+Sprint 3 takes the features built in Sprint 2 and turns them into something a stranger can use. That means deploying to a public URL, finishing the MVP of every feature (household, dashboard, expenses, chores and calendar, inventory, house rules and voting), and making sure they work together on the dashboard. The sprint ends with a user study kit: demo data, test accounts, task scripts, and a feedback form.
+
+**Sprint Goal:**
+Deliver a deployed, stable MVP of all six features at a public URL, with seeded demo data and a study script, so participants can complete the core household tasks without developer help.
+
+**Sprint Backlog Items:**
+- F-050 Link household rules section to dashboard
+- F-049 Househub, vault and info
+- F-070 Mobile navigation responsive fixes
+- F-067 Dashboard and Home Page Frontend Design and Implementation
+- F-020 Email Reminders
+- F-040 Calendar integration and connectivity with chores
+- F-043 Production Ideation, System Architecture & Application UI/UX Design Specification
+
+**Backlog Work Items:**
+- Deploy to Heroku with a Procfile, a single DATABASE_URL, and release-phase migrations, keeping Render as a fallback
+- Complete expense management: splits, editing, due dates, recurring bills, and mark as paid
+- Complete chore assignment, recurrence, and the shared calendar
+- Complete inventory by room with low-stock alerts
+- Complete house rules proposals and voting
+- Connect every module's real data to the dashboard cards
+- Apply admin and member permissions consistently across modules
+- Run the full test suite and a fresh-database migration check on the combined branch
+- Seed a demo household, create test accounts, and write the study task script and feedback form
+  
+---
+
+## Sprint 4: Refinement from the user study (Weeks 7-8)
+
+**Overview**
+Sprint 4 acts on what the user study showed. The findings fall into three groups: account and access (password recovery, household search, room management, admin leaving), content entry (a predefined chore list), and the calendar (full integration, including academic schedules). The first group touches who can get into a household, so it needs the most care around privacy and permissions.
+
+**Sprint Goal**
+Remove the main friction the user study found: users can recover their accounts, find and join households without trading codes by hand, pick chores from a list, see everything on one calendar, and admins can leave a household safely.
+
+**Sprint Backlog**
+- F-048 Implement profile photo for the users
+- F-069 Modern animated flash notifications
+- F-060 Updates to Calendar to show personal/household events based on toggle
+- F-073 Dark Mode and Light mode for the Website
+- F-047 Forgot Password implementation
+- F-056 Improve Frontend UI and Responsiveness
+- F-021 Expense Analytics
+- F-019 In-app Notifications
+- F-058 Calendar Category Filters
+
+**Backlog Work Items**
+- Build forgot password with time-limited, single-use reset tokens and a reset email
+- Add household search by name, showing only the name and member count
+- Add a predefined chores dropdown with a custom chore option
+- Show chores, bill due dates, and events together in month, week, and day views
+- Add an academic schedule import, after a short spike to choose the approach
+- Require another admin before the last admin can leave, and warn about unpaid shares
+- Build a room management page listing the user's households, with invite links and admin approval of join requests
+- Write tests for each new flow and re-run the study tasks with a few participants
