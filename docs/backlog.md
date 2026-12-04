@@ -29,6 +29,26 @@ Deployment configuration and environment setup are documented in [Technical Setu
 
 Final production verification is still required after integrating the remaining pull requests. This includes checking authentication, household management, chores, expenses, inventory, calendar functionality, and household rules on the deployed application.
 
+### Final sprint: Household Search
+
+**Owner:** Bhaumik Patel. **Status:** Implemented on feature branch; validation and review pending.
+**Estimate:** To be agreed by the team.
+
+As a roommate, I want to search for a household by name and enter its invitation
+code so that I can find and join the correct household securely.
+
+Acceptance criteria:
+- Authenticated users can search by a partial name, ignoring case.
+- Search shows up to 20 household names, excluding existing memberships, with
+  clear empty results and a prompt to narrow broad searches.
+- Selecting a result displays the household name and requires its matching code.
+- Invalid codes retain the selection; another household's code cannot join it.
+- Existing code-only joining and duplicate membership prevention remain available.
+- Results do not disclose invitation codes, email addresses, or member details.
+
+Coverage: `spec/requests/household_search_spec.rb` and
+`features/household_search.feature`.
+
 ### US01 — Household Creation & Invitations
 
 **Status:** Implemented and tested
