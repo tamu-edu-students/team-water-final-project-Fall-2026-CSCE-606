@@ -146,17 +146,34 @@ class RulesController < ApplicationController
       return
     end
 
-    saved = Household.transaction do
+    saved = @household.with_lock do
       @household.update(vault_params).tap do |ok|
-        if ok && @household.saved_changes.except("updated_at").any?
-          HouseholdActivityLogger.log(
-            household: @household,
-            actor: current_user,
-            category: "household",
-            action: "updated",
-            subject_name: "Household vault",
-            description: "Updated household information and vault details"
-          )
+        if ok
+          changes = @household.saved_changes
+
+          if changes.key?("name")
+            old_name, new_name = changes["name"]
+
+            HouseholdActivityLogger.log(
+              household: @household,
+              actor: current_user,
+              category: "household",
+              action: "updated",
+              subject_name: new_name,
+              description: "Renamed household from #{old_name} to #{new_name}"
+            )
+          end
+
+          if changes.except("name", "updated_at").any?
+            HouseholdActivityLogger.log(
+              household: @household,
+              actor: current_user,
+              category: "household",
+              action: "updated",
+              subject_name: "Household vault",
+              description: "Updated household information and vault details"
+            )
+          end
         end
       end
     end
@@ -172,6 +189,7 @@ class RulesController < ApplicationController
 
   def vault_params
     params.require(:household).permit(
+      :name,
       :wifi_ssid,
       :wifi_password,
       :trash_pickup,

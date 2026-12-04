@@ -484,6 +484,15 @@
 
           <%= form_with model: @household, url: vault_household_rules_path(@household), method: :patch, local: true, class: "dashboard-form" do |f| %>
             <div class="dashboard-form-field">
+              <%= f.label :name, "Household Name" %>
+              <%= f.text_field :name, required: true,
+                    placeholder: "Enter household name" %>
+              <span class="dashboard-form-hint">
+                Change your household's display name without affecting its members or invitation code.
+              </span>
+            </div>
+
+            <div class="dashboard-form-field">
               <%= f.label :apartment_name, "Apartment / Complex Name" %>
               <%= f.text_field :apartment_name, placeholder: "e.g. Sunset Palms Apt 4B", value: @household.apartment_name %>
             </div>
@@ -521,7 +530,7 @@
 
             <div style="display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 1.5rem;">
               <button type="button" class="dashboard-button dashboard-button-secondary" onclick="document.getElementById('vault-edit-dialog').close()">Cancel</button>
-              <%= f.submit "Save Vault Details", class: "dashboard-button" %>
+              <%= f.submit "Save Changes", class: "dashboard-button" %>
             </div>
           <% end %>
         </div>

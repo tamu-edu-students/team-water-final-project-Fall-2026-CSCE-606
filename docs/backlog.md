@@ -353,3 +353,23 @@ Testing:
 - Audit integrity tests: all 7 passed.
 
 Deployment requires a database migration.
+
+### US-01 Extension — Rename Household
+
+Status: Implemented; automated tests passing; pending review.
+
+- Added a Household Name field to the existing Edit Vault & Info modal.
+- Reused existing administrator authorization and model validation.
+- Preserved household memberships, invitation codes, and associated data.
+- Integrated household name changes with centralized activity history.
+- Added 10 RSpec tests and 3 Cucumber acceptance scenarios.
+
+Testing:
+- RSpec: 580 examples, 0 failures.
+- Cucumber: 193 scenarios, 1005 steps, all passed.
+- RSpec line coverage: 95.60%.
+- RSpec branch coverage: 80.99%.
+- Cucumber line coverage: 90.47%.
+- Cucumber branch coverage: 72.22%.
+
+No additional database migrations or deployment configuration required.

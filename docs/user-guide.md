@@ -411,3 +411,21 @@ Roommate OS provides a centralized history of household activities.
 - Confidential vault values and invitation codes are not recorded.
 - Existing inventory history is included.
 - Other activities are recorded from the date activity logging was enabled.
+
+## Rename a Household
+
+Household administrators can change the display name of an
+existing household.
+
+1. Open the household and navigate to House Hub.
+2. Select Edit Vault & Info.
+3. Update the Household Name field.
+4. Select Save Changes.
+
+The updated name is reflected throughout the application.
+Existing memberships, invitation codes, chores, expenses,
+rules, and other household data remain unchanged.
+
+Household name changes are recorded in Activity History.
+Only household administrators can rename a household.
+Empty household names are not permitted.

@@ -396,3 +396,20 @@ Components:
 
 Requires the CreateHouseholdActivities database migration.
 No additional dependencies or environment variables are required.
+
+### Household Rename
+
+Household renaming extends the existing household management
+functionality using RulesController#update_vault.
+
+The implementation reuses the existing administrator authorization,
+household name validation, and vault editing modal.
+
+Name changes and corresponding activity records are saved within
+the same transaction. The household's primary key, invitation code,
+memberships, and associated records remain unchanged.
+
+Activity History records the original and updated household names.
+Unchanged names and invalid updates do not generate rename records.
+
+No additional database tables or routes are required.
