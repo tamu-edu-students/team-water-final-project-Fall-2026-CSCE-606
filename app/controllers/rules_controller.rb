@@ -19,7 +19,22 @@ class RulesController < ApplicationController
     @rule = @household.rules.build(rule_params)
     @rule.created_by = current_user
 
-    if @rule.save
+    saved = Rule.transaction do
+      @rule.save.tap do |ok|
+        if ok
+          HouseholdActivityLogger.log(
+            household: @household,
+            actor: current_user,
+            category: "rules",
+            action: "proposed",
+            subject_name: @rule.title,
+            description: "Proposed household rule: #{@rule.title}"
+          )
+        end
+      end
+    end
+
+    if saved
       if @rule.status == "proposed"
         HouseholdNotificationDispatcher.rule_proposed(
           rule: @rule,
@@ -47,8 +62,30 @@ class RulesController < ApplicationController
     elsif %w[approve reject].exclude?(decision)
       redirect_to household_rules_path(@household), alert: "Invalid vote option."
     else
-      @rule.cast_vote!(current_user, decision)
-      redirect_to household_rules_path(@household), notice: "Your vote has been recorded."
+      recorded = @rule.with_lock do
+        if @rule.voted_by?(current_user)
+          false
+        else
+          @rule.cast_vote!(current_user, decision).tap do |ok|
+            if ok
+              HouseholdActivityLogger.log(
+                household: @household,
+                actor: current_user,
+                category: "rules",
+                action: "voted",
+                subject_name: @rule.title,
+                description: "Voted on rule proposal: #{@rule.title}"
+              )
+            end
+          end
+        end
+      end
+
+      if recorded
+        redirect_to household_rules_path(@household), notice: "Your vote has been recorded."
+      else
+        redirect_to household_rules_path(@household), alert: "Unable to record your vote."
+      end
     end
   end
 
@@ -70,7 +107,22 @@ class RulesController < ApplicationController
     @rule.title = "Amendment: #{@parent_rule.title}" if @rule.title.blank?
     @rule.category = @parent_rule.category
 
-    if @rule.save
+    saved = Rule.transaction do
+      @rule.save.tap do |ok|
+        if ok
+          HouseholdActivityLogger.log(
+            household: @household,
+            actor: current_user,
+            category: "rules",
+            action: "amended",
+            subject_name: @parent_rule.title,
+            description: "Proposed amendment to rule: #{@parent_rule.title}"
+          )
+        end
+      end
+    end
+
+    if saved
       if @rule.status == "proposed"
         HouseholdNotificationDispatcher.rule_proposed(
           rule: @rule,
@@ -94,7 +146,22 @@ class RulesController < ApplicationController
       return
     end
 
-    if @household.update(vault_params)
+    saved = Household.transaction do
+      @household.update(vault_params).tap do |ok|
+        if ok && @household.saved_changes.except("updated_at").any?
+          HouseholdActivityLogger.log(
+            household: @household,
+            actor: current_user,
+            category: "household",
+            action: "updated",
+            subject_name: "Household vault",
+            description: "Updated household information and vault details"
+          )
+        end
+      end
+    end
+
+    if saved
       redirect_to household_rules_path(@household), notice: "Household info & vault updated successfully."
     else
       redirect_to household_rules_path(@household), alert: @household.errors.full_messages.to_sentence

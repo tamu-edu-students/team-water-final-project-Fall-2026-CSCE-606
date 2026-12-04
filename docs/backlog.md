@@ -325,3 +325,31 @@ See the [chores user guide](us04/chores-user-guide.md) and the
 #### Remaining Work
 - Mark chores complete and keep completion history (#25)
 - Show expense due dates on the shared calendar (#40)
+
+### Issue #22 — Household Activity Audit Logs
+
+Status: Implemented; automated tests passing; pending review.
+
+Implementation:
+- Centralized household activity model and logging service.
+- Integrated chores, expenses, rules, membership, shopping,
+  and household information changes.
+- Reused existing inventory activity history from PR #77.
+- Added an Activity History button and modal in House Hub.
+- Implemented search, category filtering, and pagination.
+- Restricted history access to current household members.
+- Added RSpec and Cucumber tests.
+- Updated user-facing and technical documentation.
+
+Testing:
+- RSpec: 570 examples, 0 failures.
+- Cucumber: 190 scenarios, 995 steps, all passed.
+- RSpec line coverage: 95.55%.
+- RSpec branch coverage: 80.66%.
+- Cucumber line coverage: 90.41%.
+- Cucumber branch coverage: 71.84%.
+- Combined line coverage: 97.38%.
+- Combined branch coverage: 84.70%.
+- Audit integrity tests: all 7 passed.
+
+Deployment requires a database migration.

@@ -9,7 +9,22 @@ class ShoppingItemsController < ApplicationController
     @shopping_item = @household.shopping_items.new(item_params)
     @shopping_item.added_by = current_user
 
-    if @shopping_item.save
+    saved = ShoppingItem.transaction do
+      @shopping_item.save.tap do |ok|
+        if ok
+          HouseholdActivityLogger.log(
+            household: @household,
+            actor: current_user,
+            category: "inventory",
+            action: "created",
+            subject_name: @shopping_item.name,
+            description: "Added #{@shopping_item.name} to the shopping list"
+          )
+        end
+      end
+    end
+
+    if saved
       redirect_to shopping_list_path
     else
       @room = current_room
@@ -20,12 +35,39 @@ class ShoppingItemsController < ApplicationController
   end
 
   def purchase
-    @item.purchase!(current_user)
+    @item.with_lock do
+      unless @item.purchased_at.present?
+        @item.purchase!(current_user)
+
+        HouseholdActivityLogger.log(
+          household: @household,
+          actor: current_user,
+          category: "inventory",
+          action: "purchased",
+          subject_name: @item.name,
+          description: "Purchased shopping item: #{@item.name}"
+        )
+      end
+    end
     redirect_to shopping_list_path
   end
 
   def destroy
-    @item.destroy!
+    @item.with_lock do
+      unless @item.purchased_at.present?
+        name = @item.name
+        @item.destroy!
+
+        HouseholdActivityLogger.log(
+          household: @household,
+          actor: current_user,
+          category: "inventory",
+          action: "removed",
+          subject_name: name,
+          description: "Removed #{name} from the shopping list"
+        )
+      end
+    end
     redirect_to shopping_list_path
   end
 

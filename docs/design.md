@@ -343,3 +343,56 @@ Specification, 8). **Implementation Reference:** [PR #34](https://github.com/tam
   - `GET /:id/history`: Chronological audit log of revisions.
 - Authorization enforces session authentication (`require_login`) and household membership (`check_membership`). Accessing rules belonging to another household is rejected with 404 Not Found.
 - Server-rendered HTML styled with standard Roommate OS dashboard classes ensures complete usability across desktop and mobile browsers without requiring JavaScript.
+
+### Household Activity Audit Logs — Issue #22
+
+#### Architecture
+
+The household activity history feature provides a unified view
+of activities across multiple household modules.
+
+Components:
+
+- HouseholdActivity: stores centralized activity records.
+- HouseholdActivityLogger: reusable service for recording activities.
+- HouseholdActivityQuery: combines centralized records with
+  existing InventoryActivity records.
+- HouseholdActivitiesController: authenticated, household-scoped
+  JSON endpoint for retrieving activity history.
+- Activity History modal: accessible from House Hub.
+- Stimulus activity-history controller: manages asynchronous
+  loading, searching, filtering, and pagination.
+
+#### Design Decisions
+
+- Applied the Service Object pattern to centralize logging
+  and history retrieval.
+- Reused existing inventory history rather than duplicating records.
+- Integrated activity logging into mutation transactions.
+- Preserved actor names and subject names for historical reference.
+- Used existing avatar dialog styling for UI consistency.
+- Loaded activity records asynchronously when the modal opens.
+- Returned 25 activity records per page.
+
+#### Security and Data Integrity
+
+- Activity history retrieval requires household membership.
+- No public endpoints are provided for editing or deleting
+  individual activity records.
+- Confidential invitation codes and vault values are excluded.
+- User-provided activity descriptions are rendered as text.
+- Household deletion removes associated activity records.
+- Historical records retain actor names after user removal.
+
+#### Limitations
+
+- Combined activity filtering and pagination are performed in memory.
+- Existing inventory history retains its quantity-change aggregation.
+- Non-inventory activities are not retroactively reconstructed.
+- Automatically generated recurring expenses and automatic
+  rule status transitions are not separately logged.
+
+#### Deployment
+
+Requires the CreateHouseholdActivities database migration.
+No additional dependencies or environment variables are required.

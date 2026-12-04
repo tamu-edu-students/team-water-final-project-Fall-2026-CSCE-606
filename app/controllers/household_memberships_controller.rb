@@ -19,8 +19,27 @@ class HouseholdMembershipsController < ApplicationController
         result = :cannot_remove_admin
       else
         # Remove membership and revoke the old invitation code.
+        removed_name = membership.user.name
         membership.destroy!
         @household.regenerate_invite_code
+
+        HouseholdActivityLogger.log(
+          household: @household,
+          actor: current_user,
+          category: "membership",
+          action: "removed",
+          subject_name: removed_name,
+          description: "Removed #{removed_name} from the household"
+        )
+
+        HouseholdActivityLogger.log(
+          household: @household,
+          actor: current_user,
+          category: "membership",
+          action: "regenerated",
+          subject_name: "Invitation code",
+          description: "Regenerated invitation code after removing a member"
+        )
         result = :removed
       end
     end

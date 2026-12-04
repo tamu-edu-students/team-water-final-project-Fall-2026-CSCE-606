@@ -28,6 +28,15 @@ class ExpensesController < ApplicationController
     Expense.transaction do
       success = @expense.save && apply_split
       raise ActiveRecord::Rollback unless success
+
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "expenses",
+        action: "created",
+        subject_name: @expense.title,
+        description: "Created expense: #{@expense.title}"
+      )
     end
 
     if success
@@ -57,6 +66,15 @@ class ExpensesController < ApplicationController
     Expense.transaction do
       success = @expense.valid? && update_shares && @expense.save
       raise ActiveRecord::Rollback unless success
+
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "expenses",
+        action: "updated",
+        subject_name: @expense.title,
+        description: "Updated expense: #{@expense.title}"
+      )
     end
 
     if success
@@ -67,7 +85,19 @@ class ExpensesController < ApplicationController
   end
 
   def destroy
-    @expense.destroy
+    Expense.transaction do
+      title = @expense.title
+      @expense.destroy!
+
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "expenses",
+        action: "deleted",
+        subject_name: title,
+        description: "Deleted expense: #{title}"
+      )
+    end
     redirect_to household_expenses_path(@household), notice: "Expense was deleted."
   end
 
@@ -76,7 +106,20 @@ class ExpensesController < ApplicationController
     @participant = @expense.expense_participants.find(params[:participant_id])
 
     if @participant.user == current_user
-      @participant.mark_as_paid!
+      @participant.with_lock do
+        unless @participant.payment_status == "paid"
+          @participant.mark_as_paid!
+
+          HouseholdActivityLogger.log(
+            household: @household,
+            actor: current_user,
+            category: "expenses",
+            action: "paid",
+            subject_name: @expense.title,
+            description: "Marked own payment as paid: #{@expense.title}"
+          )
+        end
+      end
       redirect_back(fallback_location: household_expenses_path(@household),
                     notice: "Payment marked as complete.")
     else

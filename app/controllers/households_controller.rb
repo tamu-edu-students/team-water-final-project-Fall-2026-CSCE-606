@@ -21,6 +21,15 @@ class HouseholdsController < ApplicationController
         user: current_user,
         role: "admin"
       )
+
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "membership",
+        action: "created",
+        subject_name: @household.name,
+        description: "Created the household"
+      )
     end
 
     redirect_to household_rules_path(@household), notice: "Household created successfully!"
@@ -38,7 +47,18 @@ class HouseholdsController < ApplicationController
                         alert: "Only an admin can regenerate invitation codes."
    end
 
-   @household.regenerate_invite_code
+   @household.with_lock do
+     @household.regenerate_invite_code
+
+     HouseholdActivityLogger.log(
+       household: @household,
+       actor: current_user,
+       category: "membership",
+       action: "regenerated",
+       subject_name: "Invitation code",
+       description: "Regenerated the household invitation code"
+     )
+   end
 
    redirect_to household_rules_path(@household),
                notice: "Old invitation code revoked. A new code has been generated."
@@ -68,6 +88,15 @@ class HouseholdsController < ApplicationController
         result = :invalid_successor
       else
         successor.update!(role: "admin")
+
+        HouseholdActivityLogger.log(
+          household: @household,
+          actor: current_user,
+          category: "membership",
+          action: "promoted",
+          subject_name: successor.user.name,
+          description: "Appointed #{successor.user.name} as household admin"
+        )
         membership.destroy!
         result = :left
       end
@@ -76,6 +105,17 @@ class HouseholdsController < ApplicationController
       # Ordinary members, or admins when another admin remains.
       membership.destroy!
       result = :left
+    end
+
+    if result == :left
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "membership",
+        action: "left",
+        subject_name: current_user.name,
+        description: "Left the household"
+      )
     end
   end
 

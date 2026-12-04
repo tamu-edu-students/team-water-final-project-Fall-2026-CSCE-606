@@ -1,0 +1,93 @@
+<dialog id="activity-history-dialog"
+        class="avatar-dialog activity-history-dialog"
+        aria-labelledby="activity-history-title"
+        data-controller="activity-history"
+        data-activity-history-url-value="<%= household_household_activities_path(@household) %>"
+        data-action="activity-history:open@window->activity-history#open close->activity-history#cancelRequests">
+
+  <div class="avatar-dialog-content">
+
+    <div class="avatar-dialog-header">
+      <div>
+        <h3 id="activity-history-title">
+          Household Activity History
+        </h3>
+
+        <p class="activity-history-description">
+          Keep track of changes and activities in
+          <%= @household.name %>.
+        </p>
+      </div>
+
+      <button type="button"
+              class="avatar-dialog-close"
+              data-action="activity-history#close"
+              aria-label="Close activity history">
+        &times;
+      </button>
+    </div>
+
+    <div class="activity-history-filters">
+
+      <div class="activity-history-filter">
+        <label for="activity-history-search">
+          Search activities
+        </label>
+
+        <input type="search"
+               id="activity-history-search"
+               placeholder="Search activities or roommates..."
+               data-activity-history-target="search"
+               data-action="input->activity-history#search">
+      </div>
+
+      <div class="activity-history-filter">
+        <label for="activity-history-category">
+          Category
+        </label>
+
+        <select id="activity-history-category"
+                data-activity-history-target="category"
+                data-action="change->activity-history#refresh">
+
+          <option value="">All Activities</option>
+          <option value="chores">Chores</option>
+          <option value="expenses">Expenses</option>
+          <option value="inventory">Inventory &amp; Shopping</option>
+          <option value="rules">Rules</option>
+          <option value="membership">Membership</option>
+          <option value="household">Household Information</option>
+        </select>
+      </div>
+
+    </div>
+
+    <p class="activity-history-status"
+       role="status"
+       data-activity-history-target="status">
+    </p>
+
+    <div class="activity-history-list"
+         data-activity-history-target="list">
+    </div>
+
+    <div class="activity-history-pagination">
+      <button type="button"
+              class="dashboard-button dashboard-button-secondary"
+              data-activity-history-target="loadMore"
+              data-action="activity-history#loadMore"
+              hidden>
+        Load More
+      </button>
+    </div>
+
+    <div class="avatar-dialog-actions">
+      <button type="button"
+              class="dashboard-button dashboard-button-secondary"
+              data-action="activity-history#close">
+        Close
+      </button>
+    </div>
+
+  </div>
+</dialog>

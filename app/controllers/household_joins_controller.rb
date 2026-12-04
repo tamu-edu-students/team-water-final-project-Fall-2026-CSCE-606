@@ -36,7 +36,18 @@ class HouseholdJoinsController < ApplicationController
     end
 
     begin
-      household.household_memberships.create!(user: current_user)
+      HouseholdMembership.transaction do
+        household.household_memberships.create!(user: current_user)
+
+        HouseholdActivityLogger.log(
+          household: household,
+          actor: current_user,
+          category: "membership",
+          action: "joined",
+          subject_name: current_user.name,
+          description: "Joined the household"
+        )
+      end
     rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
       return redirect_to household_rules_path(household),
         alert: "You are already a member of this household."

@@ -57,6 +57,7 @@ Rails.application.routes.draw do
      end
     end
     resources :inventory_activities, path: "inventory/history", only: :index
+    resources :household_activities, path: "activities", only: :index
     resources :shopping_items, path: "shopping", only: %i[create destroy] do
       member do
         patch :purchase

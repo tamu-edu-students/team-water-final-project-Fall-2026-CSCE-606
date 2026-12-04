@@ -377,3 +377,37 @@ For technical setup, database architecture, and deployment details, refer to the
 ---
 
 *This guide describes functionality documented or implemented on the main branch as of November 29, 2026. Features under development may become available after their corresponding pull requests are reviewed, merged, and deployed.*
+
+## Household Activity History
+
+Roommate OS provides a centralized history of household activities.
+
+### Access Activity History
+
+1. Log in and open a household.
+2. Navigate to House Hub.
+3. Click the Activity History button.
+4. View recent household activities in the popup.
+5. Use the search field to find activities or roommates.
+6. Use the category filter to narrow the displayed activities.
+7. Select Load More to view additional records.
+
+### Tracked Activities
+
+- Chores: creation, updates, deletion, and completion.
+- Expenses: creation, updates, deletion, and payment completion.
+- Inventory: item additions, updates, removals, and restocking.
+- Shopping: additions, purchases, and removals.
+- Rules: proposals, votes, and amendment proposals.
+- Membership: joining, leaving, removal, and admin reassignment.
+- Household information: vault updates and invitation code regeneration.
+
+### Important Information
+
+- Activity history is available to current household members.
+- Records are displayed with the responsible user and timestamp.
+- Activities are displayed newest first.
+- Activity history is read-only through the application interface.
+- Confidential vault values and invitation codes are not recorded.
+- Existing inventory history is included.
+- Other activities are recorded from the date activity logging was enabled.

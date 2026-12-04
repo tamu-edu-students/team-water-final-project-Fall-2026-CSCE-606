@@ -1,0 +1,244 @@
+/* Household Activity History Modal */
+
+.activity-history-dialog {
+  width: 92vw;
+  max-width: 720px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.activity-history-description {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #536b63;
+}
+
+/* Search and category filters */
+
+.activity-history-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.activity-history-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.activity-history-filter label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #536b63;
+}
+
+.activity-history-filter input,
+.activity-history-filter select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d5ded6;
+  border-radius: 8px;
+  background: #fff;
+  color: #1c332e;
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.activity-history-filter input:focus,
+.activity-history-filter select:focus {
+  outline: 2px solid #648b63;
+  outline-offset: 1px;
+}
+
+/* Scrollable activity list */
+
+.activity-history-list {
+  max-height: 420px;
+  min-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #dce6dc;
+  border-radius: 12px;
+}
+
+.activity-history-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  padding: 28px;
+  text-align: center;
+  color: #63756e;
+}
+
+.activity-history-empty svg {
+  margin-bottom: 16px;
+  color: #648b63;
+}
+
+.activity-history-empty h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: #245a47;
+}
+
+.activity-history-empty p {
+  max-width: 340px;
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Dark mode */
+
+html[data-theme="dark"] .activity-history-description,
+html[data-theme="dark"] .activity-history-filter label,
+html[data-theme="dark"] .activity-history-empty {
+  color: #b4c7be;
+}
+
+html[data-theme="dark"] .activity-history-filter input,
+html[data-theme="dark"] .activity-history-filter select {
+  background: #242b27;
+  color: #f1f5f1;
+  border-color: #465148;
+}
+
+html[data-theme="dark"] .activity-history-list {
+  border-color: #465148;
+}
+
+html[data-theme="dark"] .activity-history-empty h4 {
+  color: #a5cfb7;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .activity-history-dialog {
+    width: 94vw;
+  }
+
+  .activity-history-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .activity-history-list {
+    max-height: 340px;
+  }
+}
+
+/* Activity timeline rows */
+
+.activity-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid #e4ebe3;
+}
+
+.activity-history-row:last-child {
+  border-bottom: none;
+}
+
+.activity-history-row:hover {
+  background: rgba(100, 140, 100, 0.05);
+}
+
+.activity-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(93, 143, 104, 0.12);
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.activity-history-row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-history-row-content strong {
+  display: block;
+  color: #245a47;
+  font-size: 0.88rem;
+}
+
+.activity-history-row-content p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.activity-history-row-content small {
+  font-size: 0.75rem;
+  color: #63756e;
+}
+
+.activity-history-category {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: rgba(93, 143, 104, 0.12);
+  color: #245a47;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.activity-history-status {
+  font-size: 0.8rem;
+  color: #63756e;
+  margin: 0 0 10px;
+}
+
+.activity-history-pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.activity-history-pagination button[hidden] {
+  display: none;
+}
+
+html[data-theme="dark"] .activity-history-row {
+  border-color: #465148;
+}
+
+html[data-theme="dark"] .activity-history-row-content strong,
+html[data-theme="dark"] .activity-history-category {
+  color: #a5cfb7;
+}
+
+html[data-theme="dark"] .activity-history-row-content small,
+html[data-theme="dark"] .activity-history-status {
+  color: #b4c7be;
+}
+
+@media (max-width: 600px) {
+  .activity-history-row {
+    flex-wrap: wrap;
+    padding: 12px;
+  }
+
+  .activity-history-row-content {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .activity-history-category {
+    margin-left: 52px;
+  }
+}

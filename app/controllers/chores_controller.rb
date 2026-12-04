@@ -80,6 +80,14 @@ class ChoresController < ApplicationController
     Chore.transaction do
       chore.save!
       assignee_ids.each { |user_id| chore.chore_assignments.create!(user_id:) }
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "chores",
+        action: "created",
+        subject_name: chore.title,
+        description: "Created chore: #{chore.title}"
+      )
     end
     HouseholdNotificationDispatcher.chore_created(
       chore: chore,
@@ -108,6 +116,14 @@ class ChoresController < ApplicationController
       @chore.update!(chore_params)
       @chore.chore_assignments.delete_all
       assignee_ids.each { |user_id| @chore.chore_assignments.create!(user_id:) }
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "chores",
+        action: "updated",
+        subject_name: @chore.title,
+        description: "Updated chore: #{@chore.title}"
+      )
     end
 
     newly_assigned_ids = assignee_ids - previous_assignee_ids
@@ -127,7 +143,19 @@ class ChoresController < ApplicationController
   end
 
   def destroy
-    @chore.destroy!
+    Chore.transaction do
+      title = @chore.title
+      @chore.destroy!
+
+      HouseholdActivityLogger.log(
+        household: @household,
+        actor: current_user,
+        category: "chores",
+        action: "deleted",
+        subject_name: title,
+        description: "Deleted chore: #{title}"
+      )
+    end
     redirect_to household_chores_path(@household), notice: "Chore deleted."
   end
 
@@ -148,6 +176,15 @@ class ChoresController < ApplicationController
           completed_by: current_user,
           occurrence_on: occurrence_on,
           completed_at: Time.current
+        )
+
+        HouseholdActivityLogger.log(
+          household: @household,
+          actor: current_user,
+          category: "chores",
+          action: "completed",
+          subject_name: @chore.title,
+          description: "Completed chore: #{@chore.title} (#{occurrence_on})"
         )
       end
     end
