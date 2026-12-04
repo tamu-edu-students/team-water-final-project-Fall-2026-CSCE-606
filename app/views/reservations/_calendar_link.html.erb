@@ -1,0 +1,4 @@
+<%= link_to event.name, household_reservation_path(event.household_id, event.id),
+            class: "dashboard-calendar-event-name" %>
+<span class="dashboard-calendar-event-household"><%= event.start_timestamp.strftime("%b %-d %H:%M") %> – <%= event.end_timestamp.strftime("%b %-d %H:%M %Z") %></span>
+<span class="dashboard-calendar-event-household"><%= event.description %></span>

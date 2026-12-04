@@ -108,7 +108,7 @@ module HomeHelper
 
     sorted = timed.sort_by do |event, _|
       start_m = event.start_timestamp.hour * 60 + event.start_timestamp.min
-      end_m = event.end_timestamp ? (event.end_timestamp.hour * 60 + event.end_timestamp.min) : (start_m + 50)
+      end_m = calendar_event_end_offset(event)
       [start_m, end_m]
     end
 
@@ -119,11 +119,7 @@ module HomeHelper
     sorted.each do |item|
       event = item.first
       event_start = event.start_timestamp.hour * 60 + event.start_timestamp.min
-      event_end = if event.end_timestamp.present? && event.end_timestamp > event.start_timestamp
-        event.end_timestamp.hour * 60 + event.end_timestamp.min
-      else
-        event_start + 50
-      end
+      event_end = calendar_event_end_offset(event)
 
       if current_cluster.empty? || event_start < current_cluster_end
         current_cluster << [item, event_start, event_end]
@@ -146,5 +142,15 @@ module HomeHelper
       end
     end
     results
+  end
+
+  def calendar_event_end_offset(event)
+    if event.end_timestamp.present? && event.end_timestamp > event.start_timestamp
+      return 1440 if event.end_timestamp.to_date > event.start_timestamp.to_date
+
+      event.end_timestamp.hour * 60 + event.end_timestamp.min
+    else
+      calendar_event_top_offset(event) + 50
+    end
   end
 end

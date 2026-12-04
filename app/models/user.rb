@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   has_many :notifications, dependent: :destroy
+  has_many :reservations, dependent: :restrict_with_error
   has_secure_password
 
   has_one :notification_preference, dependent: :destroy

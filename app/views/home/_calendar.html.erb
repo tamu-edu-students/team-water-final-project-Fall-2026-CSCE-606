@@ -52,6 +52,8 @@
                     <%= link_to event.name,
                                 household_chores_path(event.household_id, anchor: "chore-#{event.chore_id}"),
                                 class: "dashboard-calendar-event-name" %>
+                  <% elsif event.type == :reservation %>
+                    <%= render "reservations/calendar_link", event: event %>
                   <% elsif event.type == :personal_event %>
                     <%= link_to event.name, personal_event_path(event.id),
                                 class: "dashboard-calendar-event-name" %>
@@ -81,6 +83,7 @@
                   <%= link_to "Chore", household_chores_path(household, due_on: day[:date].iso8601,
                                                                        anchor: "create-chore-heading") %>
                   <%= link_to "Expense", new_household_expense_path(household, calendar_date: day[:date].iso8601) %>
+                  <%= link_to "Reservation", new_household_reservation_path(household, date: day[:date].iso8601) %>
                 </div>
               <% end %>
               <%= link_to "Personal event", new_personal_event_path(date: day[:date].iso8601) %>
@@ -111,6 +114,7 @@
                     <%= link_to "Chore", household_chores_path(household, due_on: day[:date].iso8601,
                                                                          anchor: "create-chore-heading") %>
                     <%= link_to "Expense", new_household_expense_path(household, calendar_date: day[:date].iso8601) %>
+                    <%= link_to "Reservation", new_household_reservation_path(household, date: day[:date].iso8601) %>
                   </div>
                 <% end %>
                 <%= link_to "Personal event", new_personal_event_path(date: day[:date].iso8601) %>
@@ -141,6 +145,8 @@
                       <%= link_to event.name,
                                   household_chores_path(event.household_id, anchor: "chore-#{event.chore_id}"),
                                   class: "dashboard-calendar-event-name" %>
+                    <% elsif event.type == :reservation %>
+                      <%= render "reservations/calendar_link", event: event %>
                     <% elsif event.type == :personal_event %>
                       <%= link_to event.name, personal_event_path(event.id),
                                   class: "dashboard-calendar-event-name" %>
@@ -210,6 +216,8 @@
                           <%= link_to event.name,
                                       household_chores_path(event.household_id, anchor: "chore-#{event.chore_id}"),
                                       class: "dashboard-calendar-event-name dashboard-time-event-title" %>
+                        <% elsif event.type == :reservation %>
+                          <%= render "reservations/calendar_link", event: event %>
                         <% elsif event.type == :personal_event %>
                           <%= link_to event.name, personal_event_path(event.id),
                                       class: "dashboard-calendar-event-name dashboard-time-event-title" %>

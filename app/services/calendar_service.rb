@@ -47,6 +47,7 @@ class CalendarService
     events = events_for(household, from:, to:, user_id:)
     chores = chores_for(household, from:, to:, user_id:)
     expenses = expenses_for(household, from:, to:)
+    reservations = reservations_for(household, from:, to:, user_id:)
     class_items = if !include_classes || user_id.present?
       []
     else
@@ -56,7 +57,7 @@ class CalendarService
       normalize_additional_item(item, household:, from:, to:)
     end
 
-    (events + chores + expenses + class_items + additional)
+    (events + chores + expenses + reservations + class_items + additional)
       .sort_by { |item| [ item.start_timestamp, item.type == :event ? 0 : 1, item.name ] }
   end
 
@@ -157,6 +158,20 @@ class CalendarService
         household_id: event.household_id,
         assignee_ids: [],
         attributes: { visibility: event.visibility }
+      )
+    end
+  end
+
+  def reservations_for(household, from:, to:, user_id: nil)
+    bookings = household.reservations.overlapping(from, to).includes(:shared_resource, :user)
+    bookings = bookings.where(user_id:) if user_id.present?
+    bookings.map do |booking|
+      CalendarItem.new(
+        id: booking.id, type: :reservation, name: booking.shared_resource.name,
+        description: [ "Booked by #{booking.user.name}", booking.purpose.presence ].compact.join(" — "),
+        start_timestamp: booking.starts_at, end_timestamp: booking.ends_at,
+        household_id: household.id, assignee_ids: [ booking.user_id ],
+        attributes: { shared_resource_id: booking.shared_resource_id, booked_by: booking.user.name }
       )
     end
   end

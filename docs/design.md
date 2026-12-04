@@ -24,6 +24,14 @@ The current implementation includes:
 - ShoppingItem: an item on the household's shopping list, with the member
   who added it and, once bought, the member who bought it.
 
+### Resource reservations (US-10)
+
+`SharedResource` belongs to a household and has many `Reservation` records. Each reservation references its resource and booker and stores start/end timestamps and an optional purpose. Household ownership is derived from the resource. Request lookups are membership-scoped; only the booker or a household admin may edit/cancel, and admins add resources.
+
+Application validation explains conflicts, while a PostgreSQL exclusion constraint prevents overlapping time ranges for the same resource under concurrent writes. Adjacent bookings are allowed. `CalendarService` projects reservations directly into typed calendar items, avoiding duplicated events and synchronization jobs. Personal view selects the booker's reservations; household view displays all household bookings. The month grid expands reservations across occupied dates.
+
+See [US-10 implementation, routes, permissions, and deployment](resource-reservations.md) for details. Implementation is on `feature/resource-reservations`, pending final verification/review; tracked in [issue #90](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/90).
+
 ### Model Relationships
 
 - A user can belong to multiple households.

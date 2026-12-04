@@ -45,6 +45,7 @@
         <%= link_to "Chores", household_chores_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'chores'}" %>
         <%= link_to "Expenses", household_expenses_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'expenses'}" %>
         <%= link_to "House Hub", household_rules_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'rules'}" %>
+        <%= link_to "Reservations", household_reservations_path(@household), class: "dashboard-tab-link dashboard-reservations-tab #{'is-active' if controller_name.in?(%w[reservations shared_resources])}" %>
       </div>
     <% end %>
 

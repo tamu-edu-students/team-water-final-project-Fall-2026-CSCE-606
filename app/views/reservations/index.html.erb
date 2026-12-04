@@ -1,0 +1,108 @@
+<% content_for :title, "Reservations | #{@household.name}" %>
+<div class="dashboard-shell reservations-shell">
+  <%= render "shared/dashboard_header" %>
+  <main id="dashboard-main" class="dashboard-main reservations-page">
+    <nav class="dashboard-breadcrumb" aria-label="Breadcrumb">
+      <%= link_to "Your households", root_path %><span aria-hidden="true">/</span>
+      <%= link_to @household.name, household_dashboard_path(@household) %><span aria-hidden="true">/</span>
+      <span aria-current="page">Reservations</span>
+    </nav>
+    <header class="reservations-hero">
+      <div>
+        <p class="dashboard-eyebrow"><%= @household.name %> · Shared resources</p>
+        <h1>A little planning. More room for everyone.</h1>
+        <p class="dashboard-subtitle">Book a shared space or item, see who's using it, and keep your household in sync.</p>
+      </div>
+      <%= link_to "View household calendar", calendar_path(household_id: @household.id, view: "household"), class: "dashboard-button dashboard-button-secondary" %>
+    </header>
+
+    <div class="reservations-layout">
+      <section class="reservations-card" aria-labelledby="bookings-heading">
+        <div class="reservations-section-heading">
+          <div><p class="dashboard-eyebrow">Plan together</p><h2 id="bookings-heading">Household bookings</h2></div>
+          <span class="reservations-badge"><%= pluralize(@resources.size, "resource") %></span>
+        </div>
+        <% if @focused_booking %><p><%= link_to "View all household bookings", household_reservations_path(@household) %></p><% end %>
+        <%= form_with url: household_reservations_path(@household), method: :get, class: "reservations-filter" do |form| %>
+          <div><%= form.label :resource_id, "Resource" %><%= form.select :resource_id, options_from_collection_for_select(@resources, :id, :name, @selected_resource&.id), include_blank: "All resources" %></div>
+          <div><%= form.label :period, "Show" %><%= form.select :period, options_for_select([["Upcoming & in progress", "upcoming"], ["Past bookings", "past"]], @period) %></div>
+          <%= form.submit "Apply", class: "dashboard-button dashboard-button-secondary" %>
+        <% end %>
+        <% if @reservations.empty? %>
+          <div class="reservations-empty">
+            <span aria-hidden="true">▦</span>
+            <h3><%= @period == "past" ? "No past bookings" : "Room in the schedule" %></h3>
+            <p><%= @resources.empty? ? "An admin can add shared resources below. Then everyone can book a time." : "No bookings match this view. Choose a resource and reserve a slot." %></p>
+          </div>
+        <% else %>
+          <ol class="reservations-list">
+            <% @reservations.each do |booking| %>
+              <li id="reservation-<%= booking.id %>" class="reservation-item">
+                <div class="reservation-date" aria-hidden="true"><span><%= booking.starts_at.strftime("%b") %></span><strong><%= booking.starts_at.day %></strong></div>
+                <div class="reservation-content">
+                  <h3><%= booking.shared_resource.name %></h3>
+                  <p class="reservation-time"><time datetime="<%= booking.starts_at.iso8601 %>"><%= booking.starts_at.strftime("%b %-d, %Y · %H:%M") %></time> – <time datetime="<%= booking.ends_at.iso8601 %>"><%= booking.ends_at.strftime("%b %-d, %Y · %H:%M %Z") %></time></p>
+                  <p>Booked by <strong><%= booking.user.name %></strong><%= " (you)" if booking.user_id == current_user.id %></p>
+                  <% if booking.purpose.present? %><p><%= booking.purpose %></p><% end %>
+                  <% if @resource_admin || booking.user_id == current_user.id %>
+                    <div class="reservation-actions">
+                      <%= link_to "Edit", edit_household_reservation_path(@household, booking, anchor: "booking-form") %>
+                      <%= button_to "Cancel booking", household_reservation_path(@household, booking), method: :delete, class: "reservation-cancel", data: { turbo_confirm: "Cancel this reservation and release the slot?" } %>
+                    </div>
+                  <% end %>
+                </div>
+              </li>
+            <% end %>
+          </ol>
+        <% end %>
+        <% if @page > 1 || @has_next_page %>
+          <nav class="reservation-actions" aria-label="Booking pages">
+            <% if @page > 1 %><%= link_to "Previous bookings", household_reservations_path(@household, resource_id: @selected_resource&.id, period: @period, page: @page - 1) %><% end %>
+            <span>Page <%= @page %></span>
+            <% if @has_next_page %><%= link_to "Next bookings", household_reservations_path(@household, resource_id: @selected_resource&.id, period: @period, page: @page + 1) %><% end %>
+          </nav>
+        <% end %>
+      </section>
+
+      <aside class="reservations-card reservations-booking" aria-labelledby="booking-heading" id="booking-form">
+        <p class="dashboard-eyebrow">Make it yours</p>
+        <h2 id="booking-heading"><%= @reservation.persisted? ? "Edit reservation" : "Book a resource" %></h2>
+        <p class="reservations-help">Times are shown in <strong><%= Time.zone.name %></strong>. Back-to-back bookings are welcome; overlapping bookings aren't.</p>
+        <% if @reservation.errors.any? %>
+          <div class="reservations-errors" role="alert"><h3>Please check your booking</h3><ul><% @reservation.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div>
+        <% end %>
+        <% if @resources.any? %>
+          <%= form_with model: [@household, @reservation], class: "reservations-form" do |form| %>
+            <div><%= form.label :shared_resource_id, "Shared resource" %><%= form.collection_select :shared_resource_id, @resources, :id, :name, { prompt: "Choose a resource" }, required: true %></div>
+            <div><%= form.label :starts_at, "Starts at" %><%= form.datetime_local_field :starts_at, required: true %></div>
+            <div><%= form.label :ends_at, "Ends at" %><%= form.datetime_local_field :ends_at, required: true %></div>
+            <div><%= form.label :purpose, "What is it for? (optional)" %><%= form.text_field :purpose, maxlength: 200, placeholder: "e.g. Study group or laundry" %></div>
+            <%= form.submit @reservation.persisted? ? "Save changes" : "Book resource", class: "dashboard-button" %>
+            <% if @reservation.persisted? %><%= link_to "Discard changes", household_reservations_path(@household) %><% end %>
+          <% end %>
+        <% else %>
+          <p class="reservations-help">No shared resources yet. <%= @resource_admin ? "Add your first resource below." : "Ask your household admin to add one." %></p>
+        <% end %>
+      </aside>
+    </div>
+
+    <section class="reservations-card reservations-resources" aria-labelledby="resources-heading">
+      <h2 id="resources-heading">Your shared resources</h2>
+      <% if @resources.any? %>
+        <ul class="reservations-resource-list"><% @resources.each do |resource| %><li><strong><%= resource.name %></strong><% if resource.description.present? %><p><%= resource.description %></p><% end %></li><% end %></ul>
+      <% end %>
+      <% if @resource_admin %>
+        <details <%= "open" if @resources.empty? || @shared_resource.errors.any? %>>
+          <summary>Add a shared resource</summary>
+          <p class="reservations-help">Add a bookable item or space, such as a washing machine, parking space, or study room.</p>
+          <% if @shared_resource.errors.any? %><div class="reservations-errors" role="alert"><ul><% @shared_resource.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul></div><% end %>
+          <%= form_with model: [@household, @shared_resource], class: "reservations-form" do |form| %>
+            <div><%= form.label :name, "Resource name" %><%= form.text_field :name, required: true, maxlength: 100, placeholder: "e.g. Study room" %></div>
+            <div><%= form.label :description, "Resource details (optional)" %><%= form.text_area :description, maxlength: 1000, rows: 2, placeholder: "Location or instructions for roommates" %></div>
+            <%= form.submit "Add resource", class: "dashboard-button dashboard-button-secondary" %>
+          <% end %>
+        </details>
+      <% end %>
+    </section>
+  </main>
+</div>

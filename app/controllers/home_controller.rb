@@ -102,7 +102,26 @@ class HomeController < ApplicationController
       # Imported schedules have their own visibility toggle.
       event.type == :class_schedule || @selected_categories.include?(category)
     end
-    events_by_date = events.group_by { |event| event.start_timestamp.to_date }
+    events_by_date = Hash.new { |hash, date| hash[date] = [] }
+    events.each do |event|
+      dates = if event.type == :reservation
+        # A booking ending at midnight does not occupy the following day.
+        first = [ event.start_timestamp.to_date, @calendar_start ].max
+        last = [ (event.end_timestamp - Rational(1, 1_000_000)).to_date, @calendar_end ].min
+        first..last
+      else
+        [ event.start_timestamp.to_date ]
+      end
+      dates.each do |date|
+        daily_event = event
+        if event.type == :reservation && @calendar_period != "month"
+          daily_event = event.dup
+          daily_event.start_timestamp = [ event.start_timestamp, date.in_time_zone.beginning_of_day ].max
+          daily_event.end_timestamp = [ event.end_timestamp, (date + 1.day).in_time_zone.beginning_of_day ].min
+        end
+        events_by_date[date] << daily_event
+      end
+    end
 
     @calendar_days = (@calendar_start..@calendar_end).map do |date|
       {

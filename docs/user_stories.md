@@ -124,6 +124,8 @@
 - Given I request a slot that overlaps an existing reservation, when I submit, then the booking is rejected with a message naming the conflict.
 - Given I request an open slot, when I submit, then the reservation is created.
 
+**Implementation owner:** Bhaumik Patel. Implemented on `feature/resource-reservations`, pending verification/review; tracked in [issue #90](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/90). The scope includes resource setup by admins, household booking lists, owner/admin edit and cancellation, database-enforced overlap prevention, and calendar integration. See [US-10 details](resource-reservations.md). Story points will follow the team tracker.
+
 ---
 
 # Additional stories (stretch)
