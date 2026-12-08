@@ -119,3 +119,13 @@ When("I type a count of {int} for {string}") do |count, name|
   patch "/households/#{@household.id}/inventory/#{inventory_item(name).id}", inventory_item: { quantity: count }
   follow_redirect! if last_response.redirect?
 end
+
+When("I click the {string} tab") do |label|
+  tab = Nokogiri::HTML(last_response.body).css(".dashboard-quick-tabs a").find { |a| a.text == label }
+  get tab["href"]
+end
+
+Then("the {string} tab should be highlighted") do |label|
+  tab = Nokogiri::HTML(last_response.body).css(".dashboard-quick-tabs a").find { |a| a.text == label }
+  expect(tab["class"]).to include("is-active")
+end

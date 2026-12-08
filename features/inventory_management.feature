@@ -9,6 +9,12 @@ Feature: Household inventory
     And I am logged in as "alice@example.com"
     And I am a member of "Pine Villa"
 
+  Scenario: Open the inventory from the top navigation
+    When I open the dashboard for "Pine Villa"
+    And I click the "Inventory" tab
+    Then I should see "Choose a room to get started"
+    And the "Inventory" tab should be highlighted
+
   Scenario: Choose a room to see its default items
     When I open the inventory for "Pine Villa"
     Then I should see "Choose a room to get started"

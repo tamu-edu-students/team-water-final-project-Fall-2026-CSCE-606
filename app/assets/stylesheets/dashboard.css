@@ -453,18 +453,23 @@ a.dashboard-brand {
 .dashboard-nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem;
   font-size: 0.9rem;
 }
+
+/* Header words never split mid-word; when the header does not fit, the navigation moves to its own row. */
+.dashboard-header { flex-wrap: wrap; row-gap: 0.6rem; overflow-wrap: normal; }
+.dashboard-nav { flex-wrap: wrap; row-gap: 0.5rem; }
+.dashboard-nav a, .dashboard-nav button { white-space: nowrap; }
 
 .dashboard-quick-tabs {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 
 .dashboard-tab-link {
-  padding: 0.4rem 0.75rem;
+  padding: 0.4rem 0.65rem;
   border-radius: 0.4rem;
   font-size: 0.88rem;
   font-weight: 600;
