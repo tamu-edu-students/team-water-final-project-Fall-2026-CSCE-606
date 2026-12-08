@@ -235,16 +235,24 @@ See the [US04 database](us04/db/chores.md) and [API](us04/api/calendar.md) refer
 
 ### US06 Shared Shopping List and Supply Tracking Design
 
-**Owner:** Vasanth. **Story points:** 22 (#14 Inventory Management Layout, 8;
-#45 Inventory Management Integration and Backend Wiring, 8; #13 Shared Shopping
-Lists, 6).
+**Owner:** Vasanth. **Story points:** 50 (Sprint 2: #14 Inventory Management
+Layout, 8; #45 Inventory Management Integration and Backend Wiring, 8; #13
+Shared Shopping Lists, 6. Sprint 3 & 4: #114 Inventory Item History, 8; #112
+Room Management and One-Click Invite Links, 6; #115 Shopping List: Bought
+Quantity and Restock, 6; #113 Inventory Item Owner, 4; #116 Inventory: Type a
+Count Directly, 4).
 
 **Data model:** A household has many inventory items and shopping items. An
 InventoryItem stores its `room` (living room, kitchen, bedroom, bathroom, or
-patio), `name`, `quantity`, and `low_stock_threshold`. A ShoppingItem stores
+patio), `name`, `quantity`, `low_stock_threshold`, and an optional `owner`
+(blank means shared). A ShoppingItem stores
 its `name`, `quantity`, `priority` (low, normal, high), `category`, the member
 who added it (`added_by`), and, once bought, `purchased_by` and
-`purchased_at`. A shopping item can link to the inventory item it restocks.
+`purchased_at`. A shopping item can link to the inventory item it restocks;
+a typed item links to the inventory item with the same name when there is
+exactly one. An InventoryActivity records each `added`, `updated`, `removed`,
+or `restocked` change with the member, item name, room, and a jsonb `details`
+column holding the before and after values.
 
 **Default items:** The first time a member opens the inventory or the
 dashboard, `Household#ensure_default_inventory!` adds starter items for every
@@ -264,7 +272,12 @@ unbought items for the shopping list, ignoring case. Validations and unique
 database indexes enforce both. Counts are kept between 0 and 9,999 by
 validations and check constraints, and the +/− buttons update counts inside a
 row lock. Marking an item as bought records the buyer and restocks the linked
-supply in one transaction.
+supply in one transaction, using the quantity the buyer entered.
+
+**History:** Changes are logged by the controllers and `ShoppingItem#purchase!`
+through `InventoryActivity`. The log keeps the item name and room, so entries
+remain after an item is deleted. Repeated +/− clicks on the same item by the
+same member within five minutes are merged into one entry.
 
 **Permissions:** Any household member can manage the inventory and the
 shopping list, because supplies are shared. Bought items stay as purchase
@@ -272,8 +285,9 @@ history and cannot be bought again or removed.
 
 **Routes:** Inventory pages are nested under
 `/households/:household_id/inventory` (index, create, update, destroy, and
-`adjust`), and the shopping list under `/households/:household_id/shopping`
-(create, destroy, and `purchase`). Both controllers find the household through
+`adjust`), the history under `/households/:household_id/inventory/history`,
+and the shopping list under `/households/:household_id/shopping` (create,
+destroy, and `purchase`). Both controllers find the household through
 `current_user.households` using the shared `InventoryPage` concern, and items
 from another household return 404.
 

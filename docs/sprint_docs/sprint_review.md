@@ -137,11 +137,13 @@ The team prioritized account recovery, household access, calendar integration, c
 |---|---|---|
 | Password recovery | [PR #66](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/66) | Integrated |
 | Household search | [PR #78](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/78) | Integrated |
+| Room management and one-click invite links | [PR #75](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/75) | Integrated |
 | Calendar category filters | [PR #65](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/65) | Integrated |
 | House Hub, Emergency Vault, avatars, and mobile navigation | [PR #68](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/68) | Integrated |
 | Light and Dark Mode | [PR #74](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/74) | Integrated |
 | Household interface improvements | [PR #79](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/79) | Integrated |
 | Inventory enhancements and history | [PR #76](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/76), [PR #77](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/77) | Integrated |
+| Shopping list bought quantity, typed inventory counts, and Inventory tab | [PR #107](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/107), [PR #109](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/109), [PR #111](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/111) | Integrated |
 | In-app notifications | [PR #81](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/81) | Integrated |
 | Chore completion and history | [PR #83](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/83) | Integrated |
 | Calendar schedule imports and timescale views | [PR #86](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/86), [PR #93](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/93) | Integrated |

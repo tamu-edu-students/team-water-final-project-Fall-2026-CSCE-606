@@ -90,7 +90,7 @@ The household is created, and the creator becomes its administrator.
 
 1. Obtain an invitation code or invitation link from an existing household member.
 2. Select **Join Household**.
-3. Enter the invitation code.
+3. Enter the invitation code. If you opened a shared invitation link, the code is already filled in and the household name is shown.
 4. Submit the form.
 
 After successful verification, the household appears in your account.
@@ -413,8 +413,8 @@ Roommate OS records shared financial responsibilities and payment status. It doe
 
 ### 8.1 View Household Inventory
 
-1. Open the **Inventory** section.
-2. Select a room or inventory category.
+1. Select **Inventory** in the top navigation.
+2. Select a room.
 3. Review the available items and quantities.
 
 Inventory is organized by household rooms to make supplies easier to locate and manage.
@@ -425,13 +425,14 @@ Users can:
 
 - Add new items
 - Edit item information
-- Increase or decrease quantities
+- Increase or decrease quantities with the **+** and **−** buttons
+- Type a new count between the buttons and press Enter
 - Set low-stock thresholds
 - Remove items
 
 ### 8.3 Low-Stock Alerts
 
-Items are flagged when their quantities fall below the configured threshold.
+Items are flagged as **Low stock** when their count is at or below the configured threshold, and as **Out of stock** at zero.
 
 The household dashboard displays inventory alerts so roommates can identify supplies that need replenishment.
 
@@ -439,7 +440,7 @@ The household dashboard displays inventory alerts so roommates can identify supp
 
 Inventory items can optionally have an owner.
 
-When adding or editing an inventory item, users can specify its owner. Items without an assigned owner are displayed as **Shared**.
+When adding or editing an inventory item, users can specify its owner; household member names are suggested. Items without an assigned owner are displayed as **Shared**.
 
 Ownership labels help roommates distinguish personal belongings from shared household supplies.
 
@@ -448,9 +449,9 @@ Ownership labels help roommates distinguish personal belongings from shared hous
 Roommate OS maintains a history of changes made to household inventory.
 
 1. Navigate to the household inventory page.
-2. Open the relevant room.
-3. Locate the **Item History** section.
-4. Select **View Full History**.
+2. Open any room.
+3. Locate the **Item history** section.
+4. Select **View full history**.
 
 Inventory history includes information such as:
 
@@ -469,18 +470,20 @@ Inventory-related changes are also available through the centralized Activity Hi
 
 ### 9.1 Add a Shopping Item
 
-1. Open the household shopping list.
+1. Open the inventory page and select the **Shopping list** button.
 2. Enter an item name and quantity.
 3. Select its category and priority where applicable.
 4. Add the item to the shared list.
 
+If the name matches exactly one inventory item, the list shows which room it restocks.
+
 ### 9.2 Purchase an Item
 
 1. Locate the item in the shopping list.
-2. Mark it as purchased.
-3. Review the updated shopping information.
+2. Enter how many you actually bought (it defaults to the listed quantity).
+3. Select **Bought**.
 
-Purchased items can update associated inventory quantities, helping keep the household's stock information current.
+The item moves to **Recently bought** with the buyer and date, and the bought amount is added to the linked inventory item.
 
 ## 10. Household Rules and Voting
 
