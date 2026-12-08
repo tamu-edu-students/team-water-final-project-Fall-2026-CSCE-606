@@ -59,6 +59,23 @@ RSpec.describe "Household inventory", type: :request do
       expect(response.body).to include("edit_item_#{item.id}_name")
     end
 
+    it "links to inventory from the top navigation and marks it active on inventory pages" do
+      tab = -> { Nokogiri::HTML(response.body).css(".dashboard-quick-tabs a").find { |a| a.text == "Inventory" } }
+
+      get household_dashboard_path(household)
+      expect(tab.call["href"]).to eq(household_inventory_items_path(household))
+      expect(tab.call["class"]).not_to include("is-active")
+
+      [ kitchen_path, household_inventory_activities_path(household),
+        household_inventory_items_path(household, room: "kitchen", cart: "open") ].each do |path|
+        get path
+        expect(tab.call["class"]).to include("is-active")
+      end
+
+      post household_shopping_items_path(household), params: { room: "kitchen", shopping_item: { name: "", quantity: 1 } }
+      expect(tab.call["class"]).to include("is-active")
+    end
+
     it "shows not found when a record is missing outside an item action" do
       allow_any_instance_of(Household).to receive(:ensure_default_inventory!).and_raise(ActiveRecord::RecordNotFound)
 

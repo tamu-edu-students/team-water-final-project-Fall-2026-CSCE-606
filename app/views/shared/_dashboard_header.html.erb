@@ -44,6 +44,7 @@
         <%= link_to "Dashboard", household_dashboard_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'dashboards'}" %>
         <%= link_to "Chores", household_chores_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'chores'}" %>
         <%= link_to "Expenses", household_expenses_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'expenses'}" %>
+        <%= link_to "Inventory", household_inventory_items_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name.in?(%w[inventory_items inventory_activities shopping_items])}" %>
         <%= link_to "House Hub", household_rules_path(@household), class: "dashboard-tab-link #{'is-active' if controller_name == 'rules'}" %>
         <%= link_to "Reservations", household_reservations_path(@household), class: "dashboard-tab-link dashboard-reservations-tab #{'is-active' if controller_name.in?(%w[reservations shared_resources])}" %>
       </div>
