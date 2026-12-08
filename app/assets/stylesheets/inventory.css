@@ -28,7 +28,10 @@
 .inventory-step-button { width: 2.5rem; min-height: 2.5rem; padding: 0; border: 0; background: #fff; color: #245a47; font: inherit; font-size: 1.15rem; font-weight: 700; line-height: 1; cursor: pointer; }
 .inventory-step-button:hover:not(:disabled) { background: #eaf0e8; }
 .inventory-step-button:disabled { color: #b8c4bc; cursor: not-allowed; }
-.inventory-count { display: grid; place-items: center; min-width: 3rem; padding: 0 0.5rem; border-left: 1px solid var(--dashboard-line); border-right: 1px solid var(--dashboard-line); font-weight: 700; font-variant-numeric: tabular-nums; }
+.inventory-count-form { display: flex; margin: 0; }
+.inventory-count { width: 3.75rem; padding: 0 0.25rem; border: 0; border-left: 1px solid var(--dashboard-line); border-right: 1px solid var(--dashboard-line); border-radius: 0; background: transparent; color: var(--dashboard-ink); font: inherit; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.inventory-count::-webkit-outer-spin-button, .inventory-count::-webkit-inner-spin-button { margin: 0; -webkit-appearance: none; }
+.inventory-count:focus { outline: 2px solid #245a47; outline-offset: -2px; }
 .inventory-small-button { min-height: 2.5rem; padding: 0.4rem 0.85rem; font-size: 0.85rem; }
 
 .inventory-add { max-width: 760px; }
@@ -121,3 +124,5 @@ html[data-theme="dark"] .inventory-history-filters a[aria-current] { border-colo
 html[data-theme="dark"] .inventory-history-added,
 html[data-theme="dark"] .inventory-history-restocked { background: rgba(110, 231, 183, 0.15); color: #6EE7B7; }
 html[data-theme="dark"] .inventory-history-removed { background: rgba(248, 113, 113, 0.15); color: #FCA5A5; }
+html[data-theme="dark"] .inventory-stepper .inventory-count { border-width: 0 1px !important; border-radius: 0 !important; background: transparent !important; }
+html[data-theme="dark"] .inventory-count:focus { outline-color: #A78BFA; }

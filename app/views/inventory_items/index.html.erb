@@ -127,7 +127,15 @@
                                     class: "inventory-step-button", form_class: "inventory-step-form",
                                     disabled: item.quantity <= 0,
                                     aria: { label: "Decrease #{item.name} count" } %>
-                      <span class="inventory-count"><%= item.quantity %></span>
+                      <%# Type a count and press Enter instead of clicking +/- many times. %>
+                      <%= form_with url: household_inventory_item_path(@household, item), method: :patch,
+                                    scope: :inventory_item, class: "inventory-count-form" do |form| %>
+                        <%= form.label :quantity, "#{item.name} count", for: "count_item_#{item.id}", class: "sr-only" %>
+                        <%= form.number_field :quantity, value: item.quantity, id: "count_item_#{item.id}",
+                                              min: 0, max: InventoryItem::MAX_QUANTITY, step: 1, required: true,
+                                              class: "inventory-count" %>
+                        <%= form.submit "Save #{item.name} count", class: "sr-only" %>
+                      <% end %>
                       <%= button_to "+", adjust_household_inventory_item_path(@household, item),
                                     method: :patch, params: { delta: 1 },
                                     class: "inventory-step-button", form_class: "inventory-step-form",

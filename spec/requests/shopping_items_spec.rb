@@ -190,6 +190,18 @@ RSpec.describe "Household shopping list", type: :request do
       expect(ShoppingItem.exists?(milk.id)).to be false
     end
 
+    it "keeps the item as history when a roommate buys it at the same moment" do
+      allow_any_instance_of(ShoppingItemsController).to receive(:set_item).and_wrap_original do |original, *args|
+        original.call(*args)
+        milk.purchase!(member)
+      end
+
+      delete household_shopping_item_path(household, milk), params: { room: "kitchen" }
+
+      expect(response).to redirect_to(shopping_list_path)
+      expect(milk.reload.purchased_at).to be_present
+    end
+
     it "returns to the list when a roommate already removed it" do
       milk.destroy!
 

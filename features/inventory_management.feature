@@ -65,6 +65,11 @@ Feature: Household inventory
     And the history should list "Alice | Updated | Paper towels | Kitchen | Count 3 → 2"
     And the history should list "Alice | Added | Paper towels | Kitchen | Count 3 · Owner Shared"
 
+  Scenario: Type a new count instead of clicking plus many times
+    When I type a count of 50 for "Trash bags"
+    Then I should see "Trash bags updated."
+    And "Trash bags" should have a count of 50
+
   Scenario: Non-members cannot see the inventory
     Given I am logged in as "outsider@example.com"
     When I open the inventory for "Pine Villa"
