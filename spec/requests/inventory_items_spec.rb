@@ -122,6 +122,19 @@ RSpec.describe "Household inventory", type: :request do
         .to eq("name" => "Bowls", "quantity" => 4, "low_stock_threshold" => 2, "room" => "kitchen")
     end
 
+    it "saves a count typed into the stepper" do
+      item
+      get kitchen_path
+      field = Nokogiri::HTML(response.body).at_css("#item-#{item.id} input#count_item_#{item.id}")
+      expect(%w[name value min max].map { |attr| field[attr] }).to eq([ "inventory_item[quantity]", "1", "0", "9999" ])
+
+      patch household_inventory_item_path(household, item), params: { inventory_item: { quantity: 50 } }
+
+      expect(response).to redirect_to(kitchen_path)
+      expect(item.reload.quantity).to eq(50)
+      expect(household.inventory_activities.last.change_lines).to eq([ "Count 1 → 50" ])
+    end
+
     it "changes or clears the owner from the edit form" do
       get household_inventory_items_path(household, room: "kitchen", edit: item.id)
       expect(Nokogiri::HTML(response.body).at_css("#edit_item_#{item.id}_owner")).to be_present

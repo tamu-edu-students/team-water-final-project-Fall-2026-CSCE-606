@@ -111,3 +111,11 @@ end
 Then("I should see an unprocessable response") do
   expect(last_response.status).to eq(422)
 end
+
+When("I type a count of {int} for {string}") do |count, name|
+  get "/households/#{@household.id}/inventory", room: "kitchen"
+  field = Nokogiri::HTML(last_response.body).at_css("#count_item_#{inventory_item(name).id}")
+  expect(field["name"]).to eq("inventory_item[quantity]")
+  patch "/households/#{@household.id}/inventory/#{inventory_item(name).id}", inventory_item: { quantity: count }
+  follow_redirect! if last_response.redirect?
+end
