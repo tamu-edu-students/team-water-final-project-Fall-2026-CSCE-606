@@ -60,7 +60,11 @@ The implementation includes administrator authorization, confirmation warnings, 
 ---
 
 ## US-04: Create, assign, and schedule chores
-**As a** roommate, **so that** household responsibilities are distributed fairly, **I want to** create, assign, and schedule recurring chores.
+**As a** household member, **I want to** create and assign chores to myself or other household members **so that** household responsibilities are clearly distributed and tracked.
+
+**Issue:** [#11 — Chore Creation & Assignment](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/11)
+
+**Story Points:** 8
 
 **Timeline:** Sprint 2 (October 25 – October 31, 2026)
 
@@ -72,7 +76,11 @@ The implementation includes administrator authorization, confirmation warnings, 
 ---
 
 ## US-05: Complete a chore
-**As a** roommate, **so that** everyone knows the task has been handled, **I want to** mark a chore as completed.
+**As a** household member, **I want to** track and update the completion status of my assigned chores **so that** I can monitor my responsibilities and keep other household members informed about completed tasks.
+
+**Issue:** [#25 — Chore Completion Tracking](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/25)
+
+**Story Points:** 7
 
 **Timeline:** Initially planned for Sprint 3; implemented in PR #83 (November 29, 2026).
 
@@ -88,6 +96,15 @@ The implementation supports completion tracking, recurring occurrence handling, 
 - Given an occurrence is completed, when I view the household calendar or dashboard, then that completed occurrence is excluded from upcoming responsibilities.
 
 **Implementation:** [PR #83 — Chore Completion Tracking](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/83)
+
+---
+
+### US-04 Extension: Shared calendar for chores and expense due dates
+**As a** household member, **I want to** view my assigned chores and upcoming expense due dates in a shared household calendar **so that** I can manage my responsibilities, track deadlines, and avoid missing important tasks or payments.
+
+**Issue:** [#40 — Calendar Integration and Connectivity with Chores and Expense Due Dates](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/40)
+
+**Story Points:** 8
 
 ---
 

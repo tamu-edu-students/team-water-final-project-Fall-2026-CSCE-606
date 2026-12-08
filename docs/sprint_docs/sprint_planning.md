@@ -53,9 +53,9 @@ Enable complete household operations by implementing creation, expense tracking,
   - Equal and custom splits with precise decimal calculations
 - F-010: Balance Tracking (8 points)
   - Calculate individual balances and payment history
-- F-011: Chore Creation & Assignment (5 points)
+- F-011: Chore Creation & Assignment (8 points)
   - Create one-off and recurring chores
-- F-025: Chore Completion Tracking (5 points)
+- F-025: Chore Completion Tracking (7 points)
   - Mark complete, track history, handle recurring schedules
 - F-013: Shared Shopping Lists (5 points)
   - Create and manage household shopping lists
@@ -75,7 +75,7 @@ Enable complete household operations by implementing creation, expense tracking,
 - Write comprehensive tests for all features
 - Ensure core functionality works without JavaScript
 
-**Note:** Sprint 2 totals 66 story points, which exceeds typical velocity. The team should prioritize household creation (F-002, F-003) and expense management (F-005, F-006, F-007) as the highest priority items, with other features moved to Sprint 3 if needed.
+**Note:** Sprint 2 totals 71 story points, which exceeds typical velocity. The team should prioritize household creation (F-002, F-003) and expense management (F-005, F-006, F-007) as the highest priority items, with other features moved to Sprint 3 if needed.
 
 ---
 
@@ -93,7 +93,7 @@ Deliver a deployed, stable MVP of all six features at a public URL, with seeded 
 - F-070 Mobile navigation responsive fixes
 - F-067 Dashboard and Home Page Frontend Design and Implementation
 - F-020 Email Reminders
-- F-040 Calendar integration and connectivity with chores
+- F-040 Calendar integration and connectivity with chores and expense due dates (8 points)
 - F-043 Production Ideation, System Architecture & Application UI/UX Design Specification
 
 **Backlog Work Items:**

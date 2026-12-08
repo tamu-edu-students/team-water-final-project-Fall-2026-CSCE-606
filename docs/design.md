@@ -178,7 +178,7 @@ from another household returns 404.
 
 ### US04 Chores and Shared Calendar Design
 
-**Owner:** Aditya VSM. **Story points:** 22 (#11 Chore Creation & Assignment, 7;
+**Owner:** Aditya VSM. **Story points:** 23 (#11 Chore Creation & Assignment, 8;
 #25 Chore Completion Tracking, 7; #40 Calendar Integration and Connectivity with
 Chores and Expense Due Dates, 8).
 

@@ -341,10 +341,10 @@ inspected 121 files with zero offenses, and Brakeman reported no warnings.
 
 **Owner:** Aditya VSM
 
-**Story Points:** 22
-- #11 Chore Creation & Assignment (7)
-- #25 Chore Completion Tracking (7)
-- #40 Calendar Integration and Connectivity with Chores and Expense Due Dates (8)
+**Story Points:** 23
+- [#11](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/11) Chore Creation & Assignment (8)
+- [#25](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/25) Chore Completion Tracking (7)
+- [#40](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/40) Calendar Integration and Connectivity with Chores and Expense Due Dates (8)
 
 **Status:** Chore creation, assignment, and the shared calendar are merged
 (PR #27). Chore completion tracking (#25) and expense due dates on the calendar
