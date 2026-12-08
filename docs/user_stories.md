@@ -111,7 +111,7 @@ The implementation supports completion tracking, recurring occurrence handling, 
 ## US-06: Shared shopping list and supply tracking
 **As a** roommate, **so that** we can coordinate purchases and avoid running out of necessities, **I want to** maintain a shared shopping list and track essential household supplies.
 
-**Timeline:** Sprint 2 (October 25 – October 31, 2026); extensions in Sprint 3 & 4 (November 2026).
+**Timeline:** Sprint 2 (October 25 – October 31, 2026); extensions in Sprint 3 & 4 (November 23 – December 7, 2026).
 
 **Story Points:** 50 (22 Sprint 2 + 28 Sprint 3 & 4)
 
