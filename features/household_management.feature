@@ -45,7 +45,6 @@ Feature: Household management
 
   Scenario: Join a household from a shared invite link
     Given a household named "Apartment 101" exists
-    And I am not logged in
     When I open the invite link for "Apartment 101"
     Then I should be redirected to the login page
     When I log in as "bob@example.com" from the invite link

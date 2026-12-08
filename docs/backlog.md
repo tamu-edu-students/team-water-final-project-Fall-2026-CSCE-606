@@ -11,7 +11,7 @@ Items are listed in priority order. Detailed story sections follow.
 | 1 | US01 Household creation and invitations | Aditi Chidambara | Integrated; includes invitation security, member management, renaming, and deletion |
 | 2 | US02 Shared expense management | Wyatt Soper | Integrated; includes expense splitting, recurring expenses, and balance calculations |
 | 3 | US04 Chores and shared calendar (#11, #25, #40, #84, #85) | Aditya VSM / Dheeraj Sai Madhalam / Team | Integrated; includes chore completion, recurrence, calendar filters, and schedule imports |
-| 4 | US06 Shared shopping list and supply tracking (#14, #45, #13) | Purna Vasanth Repalle | Integrated; includes inventory ownership, inventory history, and automatic restocking |
+| 4 | US06 Shared shopping list and supply tracking (#14, #45, #13, #112, #113, #114, #115, #116) | Purna Vasanth Repalle | Integrated; includes inventory ownership, inventory history, typed counts, bought quantities, and one-click invite links |
 | 5 | US09 Household rules, House Hub & UI/UX (#18, #42, #43, #48, #49, #50, #67, #69, #70, #73) | Dheeraj Sai Madhalam | Integrated; includes voting, amendments, House Hub, Emergency Vault, and UI enhancements |
 | 6 | US08 Household dashboard (#7, #17, #44) | Bhaumik Patel | Integrated; dashboard summaries and cross-module integrations implemented |
 | 7 | Production deployment (#24) | Team | Deployed to Heroku; final release verification tracked separately |
@@ -276,13 +276,19 @@ Comprehensive RSpec model and request tests (`spec/models/rule_spec.rb`, `spec/m
 
 **Owner:** Vasanth
 
-**Story Points:** 22
-- #14 Inventory Management Layout (8)
-- #45 Inventory Management Integration and Backend Wiring (8)
-- #13 Shared Shopping Lists (6)
+**Story Points:** 50 total (22 Sprint 2 + 28 Sprint 3–4)
+- **Sprint 2 (22):**
+  - #14 Inventory Management Layout (8)
+  - #45 Inventory Management Integration and Backend Wiring (8)
+  - #13 Shared Shopping Lists (6)
+- **Sprint 3 & 4 (28):**
+  - #114 Inventory Item History (8)
+  - #112 Room Management and One-Click Invite Links (6)
+  - #115 Shopping List: Bought Quantity and Restock (6)
+  - #113 Inventory Item Owner (4)
+  - #116 Inventory: Type a Count Directly (4)
 
-**Status:** Implemented and tested. Inventory merged in PR #35;
-low-stock thresholds and the shopping list merged in PR #38.
+**Status:** Implemented and merged ([PR #35](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/35), [PR #38](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/38), [PR #75](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/75), [PR #76](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/76), [PR #77](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/77), [PR #107](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/107), [PR #109](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/109); Issues [#13](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/13), [#14](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/14), [#45](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/45), [#112](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/112), [#113](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/113), [#114](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/114), [#115](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/115), [#116](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/issues/116))
 
 #### Completed Functionality — Supply Tracking (#14)
 - Inventory organized into five rooms: Living room, Kitchen, Bedroom, Bathroom, and Patio
@@ -304,32 +310,53 @@ low-stock thresholds and the shopping list merged in PR #38.
 - An item can be on the list only once until it is bought
 - Household-scoped access; non-members and other households' items return 404
 
+#### Completed Functionality — Sprint 3 & 4 (#112–#116)
+- **Room management and invite links (#112):** each household on **My Households** shows its member count and your role; admins can copy a one-click invite link that previews the household and pre-fills the code; after logging in, users return to the page they were trying to open
+- **Item owner (#113):** an optional owner on each item, with household member names suggested; items without one show **Shared**
+- **Item history (#114):** every item added, updated, removed, or restocked is logged with who, when, and what changed; the full history page filters by room, and quick +/− clicks within five minutes are merged into one entry
+- **Bought quantity (#115):** the buyer enters how many were actually bought, and that amount restocks the inventory; a typed shopping item links to the inventory item with the same name
+- **Type a count (#116):** the count between the +/− buttons can be typed directly and saved
+- **Inventory tab:** the top navigation links to the inventory and stays highlighted on the inventory, history, and shopping list pages
+
 #### Acceptance Testing
 
-Thirteen Cucumber scenarios have been implemented and passed:
+Twenty Cucumber scenarios cover the inventory and shopping list, and two more cover invite links and member counts:
 
-1. Choose a room to see its default items.
-2. Add an item with a count.
-3. Reject a duplicate item in the same room.
-4. Edit an item.
-5. Delete an item.
-6. An item that runs out shows on the dashboard.
-7. An item at its low-stock threshold shows on the dashboard.
-8. Non-members cannot see the inventory.
-9. Open the shopping list from the inventory page.
-10. Add an item to the shopping list.
-11. Reject an item that is already on the list.
-12. A low-stock item is suggested and restocked when bought.
-13. Remove an item from the shopping list.
+1. Open the inventory from the top navigation.
+2. Choose a room to see its default items.
+3. Add an item with a count.
+4. Add an item with an owner.
+5. Reject a duplicate item in the same room.
+6. Edit an item.
+7. Delete an item.
+8. An item that runs out shows on the dashboard.
+9. An item at its low-stock threshold shows on the dashboard.
+10. See who changed items in the history.
+11. Type a new count instead of clicking plus many times.
+12. Non-members cannot see the inventory.
+13. Adding an item without selecting a room or with an invalid count change.
+14. Open the shopping list from the inventory page.
+15. Add an item to the shopping list.
+16. Reject an item that is already on the list.
+17. A low-stock item is suggested and restocked when bought.
+18. Record how many were actually bought.
+19. A typed item restocks the matching inventory item.
+20. Remove an item from the shopping list.
+21. Join a household from a shared invite link.
+22. See member counts on my households.
 
-RSpec model and request tests cover validations, thresholds, default items, count limits, priorities and categories, purchases and restocking, authorization, household isolation, and the dashboard card.
+RSpec model and request tests cover validations, thresholds, default items, count limits, owners, history logging, typed counts, bought quantities, priorities and categories, purchases and restocking, invite links, authorization, household isolation, and the dashboard card.
 
 #### Verification Evidence
 
-The full suite passed 253 RSpec examples and 80 Cucumber scenarios / 455 steps
-locally. Line coverage was 96.06% RSpec, 91.10% Cucumber, and 97.09% combined;
-the new inventory and shopping list code has 100% line coverage. RuboCop
-inspected 121 files with zero offenses, and Brakeman reported no warnings.
+After the Sprint 3 & 4 stories were merged (December 7, 2026), the full suite
+passed 687 RSpec examples and 219 Cucumber scenarios / 1,133 steps locally.
+Line coverage was 95.88% RSpec, 90.58% Cucumber, and 97.48% combined; the
+inventory, history, and shopping list models and controllers have 100%
+combined line coverage. RuboCop inspected 239 files with zero offenses.
+Brakeman reported two warnings: a weak-confidence HEAD/GET note on saving the
+return page after login (harmless, since HEAD requests render nothing) and one
+outside US06.
 
 #### Future Improvements
 - Editing items already on the shopping list

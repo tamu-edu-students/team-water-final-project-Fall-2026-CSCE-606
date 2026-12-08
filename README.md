@@ -473,11 +473,13 @@ The application is implemented using Ruby on Rails and PostgreSQL.
 #### Inventory & Shopping List
 
 - Track household supplies in five rooms, starting from default items
-- Add, edit, delete, and quickly adjust item counts
+- Add, edit, delete, and quickly adjust item counts, or type a count directly
+- Optional item owner; items without one show as Shared
 - Per-item low-stock thresholds with alerts on the dashboard
+- Inventory history of every add, update, removal, and restock, filterable by room
 - Shared shopping list with quantity, priority, and category
 - Low-stock items suggested for the shopping list
-- Bought items restock inventory and form the purchase history
+- Bought items restock inventory by the quantity actually bought and form the purchase history
 
 ### Household Roles and Permissions
 

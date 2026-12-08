@@ -111,12 +111,24 @@ The implementation supports completion tracking, recurring occurrence handling, 
 ## US-06: Shared shopping list and supply tracking
 **As a** roommate, **so that** we can coordinate purchases and avoid running out of necessities, **I want to** maintain a shared shopping list and track essential household supplies.
 
-**Timeline:** Sprint 2 (October 25 – October 31, 2026)
+**Timeline:** Sprint 2 (October 25 – October 31, 2026); extensions in Sprint 3 & 4 (November 2026).
+
+**Story Points:** 50 (22 Sprint 2 + 28 Sprint 3 & 4)
+
+**Implementation Status:** Implemented and merged in [PR #35](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/35), [PR #38](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/38), [PR #75](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/75), [PR #76](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/76), [PR #77](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/77), [PR #107](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/107), and [PR #109](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/109) (Issues #13, #14, #45, #112, #113, #114, #115, #116).
 
 **Acceptance criteria**
 - Given I add an item to the list, when any roommate opens it, then the item is visible to them.
-- Given a tracked supply falls below its set threshold, when inventory is updated, then it is flagged as low and can be added to the list.
+- Given a tracked supply falls to or below its set threshold, when inventory is updated, then it is flagged as low and can be added to the list.
 - Given an item is purchased, when I check it off, then it is removed from the active list.
+
+### Sprint 3 & 4 Inventory, Shopping & Household Enhancements (Issues #112, #113, #114, #115, #116)
+
+- **Room Management and One-Click Invite Links (#112, [PR #75](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/75)):** My Households shows member counts and roles, admins copy a one-click invite link, and users return to the page they wanted after logging in.
+- **Inventory Item Owner (#113, [PR #76](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/76)):** Items can have an owner; items without one show **Shared**.
+- **Inventory Item History (#114, [PR #77](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/77)):** A history page lists every item added, updated, removed, or restocked, with who and when, filterable by room.
+- **Bought Quantity and Restock (#115, [PR #107](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/107)):** The buyer enters how many were bought, and that amount restocks the inventory.
+- **Type a Count Directly (#116, [PR #109](https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606/pull/109)):** The item count can be typed and saved instead of clicking +/− many times.
 
 ---
 
